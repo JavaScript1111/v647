@@ -42,6 +42,7 @@
     var typing = el("typing");
     var status = el("status");
     var ram_select = el("ram");
+    var network_select = el("network");
     var log_lines = el("log_lines");
     var log_copy_btn = el("log_copy");
     var log_clear_btn = el("log_clear");
@@ -1549,6 +1550,8 @@
             // CD-ROM must be omitted entirely (not set to a null buffer) so that a
             // hard-disk-only start works.
             hda: hdd_data ? { buffer: hdd_data } : (hdd_file ? { buffer: hdd_file } : undefined),
+            network_relay_url: network_select.value || undefined,
+            net_device: network_select.value ? { type: "virtio" } : undefined,
             cdrom: iso_data ? { buffer: iso_data } : (iso_file ? { buffer: iso_file } : undefined),
             autostart: true,
             disable_speaker: true,

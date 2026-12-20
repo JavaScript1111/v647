@@ -350,6 +350,13 @@ button:focus-visible, .file_button:focus-within { outline: 2px solid var(--accen
             <input type="checkbox" id="touch">
             Сенсорный режим
         </label>
+        <label class="ram_label" for="network" title="Подключение к интернету (через Relay/WebSocket)">Интернет
+            <select id="network">
+                <option value="">Отключён</option>
+                <option value="wss://relay.widgetry.org/">Реле 1 (widgetry.org)</option>
+                <option value="wisps://wisp.mercurywork.shop/v86/">Реле 2 (WISP)</option>
+            </select>
+        </label>
         <button id="start" class="primary" disabled>Запустить</button>
         <button id="pause" disabled>Пауза</button>
         <button id="reset" disabled>Перезапуск</button>

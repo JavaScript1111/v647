@@ -1551,7 +1551,7 @@
             // hard-disk-only start works.
             hda: hdd_data ? { buffer: hdd_data } : (hdd_file ? { buffer: hdd_file } : undefined),
             network_relay_url: network_select.value || undefined,
-            net_device: network_select.value ? { type: "virtio" } : undefined,
+            net_device: { type: "virtio" },
             cdrom: iso_data ? { buffer: iso_data } : (iso_file ? { buffer: iso_file } : undefined),
             autostart: true,
             disable_speaker: true,

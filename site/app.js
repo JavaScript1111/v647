@@ -1982,6 +1982,21 @@
 
     // Phone keyboards do not send physical key events the emulator understands
     // (keyCode 229), so text typed in the input field is sent as characters.
+
+    typing.addEventListener("paste", function(e)
+    {
+        if(!emulator)
+        {
+            return;
+        }
+        var text = (e.clipboardData || window.clipboardData).getData("text");
+        if(text)
+        {
+            emulator.keyboard_send_text(text);
+        }
+        e.preventDefault();
+    });
+
     typing.addEventListener("input", function(e)
     {
         if(e.isComposing || !emulator)

@@ -134,15 +134,7 @@ else if(typeof require !== "undefined")
         return crypto.randomBytes(4)["readInt32LE"](0);
     };
 }
-else if(typeof process !== "undefined")
-    {
-        import("node:" + "crypto").then(crypto => {
-            get_rand_int = function()
-            {
-                return crypto["randomBytes"](4)["readInt32LE"](0);
-            };
-        });
-    }
+
 else
 {
     dbg_assert(false, "Unsupported platform: No cryptographic random values");
@@ -534,8 +526,7 @@ if(typeof XMLHttpRequest === "undefined" ||
         {
             return require("fs")["promises"];
         }
-        // string concat to work around closure compiler 'Invalid module path "node:fs/promises" for resolution mode'
-        return import("node:" + "fs/promises");
+        return Promise.reject(new Error("dynamic import not supported"));
     };
 
     /**

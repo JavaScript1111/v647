@@ -109,7 +109,7 @@ build/index.html: build/libv86.js build/v86.wasm bios/seabios.bin bios/vgabios.b
 build/v86_all.js: $(CLOSURE) src/*.js src/browser/*.js lib/*.js
 	mkdir -p build
 	-ls -lh build/v86_all.js
-	java -jar $(CLOSURE) \
+	npx google-closure-compiler \
 		--js_output_file build/v86_all.js\
 		--define=DEBUG=false\
 		$(CLOSURE_SOURCE_MAP)\
@@ -123,7 +123,7 @@ build/v86_all.js: $(CLOSURE) src/*.js src/browser/*.js lib/*.js
 
 build/v86_all_debug.js: $(CLOSURE) src/*.js src/browser/*.js lib/*.js
 	mkdir -p build
-	java -jar $(CLOSURE) \
+	npx google-closure-compiler \
 		--js_output_file build/v86_all_debug.js\
 		--define=DEBUG=true\
 		$(CLOSURE_SOURCE_MAP)\
@@ -137,7 +137,7 @@ build/v86_all_debug.js: $(CLOSURE) src/*.js src/browser/*.js lib/*.js
 build/libv86.js: $(CLOSURE) src/*.js lib/*.js src/browser/*.js
 	mkdir -p build
 	-ls -lh build/libv86.js
-	java -jar $(CLOSURE) \
+	npx google-closure-compiler \
 		--js_output_file build/libv86.js\
 		--define=DEBUG=false\
 		$(CLOSURE_FLAGS)\
@@ -152,7 +152,7 @@ build/libv86.js: $(CLOSURE) src/*.js lib/*.js src/browser/*.js
 build/libv86.mjs: $(CLOSURE) src/*.js lib/*.js src/browser/*.js
 	mkdir -p build
 	-ls -lh build/libv86.js
-	java -jar $(CLOSURE) \
+	npx google-closure-compiler \
 		--js_output_file build/libv86.mjs\
 		--define=DEBUG=false\
 		$(CLOSURE_FLAGS)\
@@ -168,7 +168,7 @@ build/libv86.mjs: $(CLOSURE) src/*.js lib/*.js src/browser/*.js
 
 build/libv86-debug.js: $(CLOSURE) src/*.js lib/*.js src/browser/*.js
 	mkdir -p build
-	java -jar $(CLOSURE) \
+	npx google-closure-compiler \
 		--js_output_file build/libv86-debug.js\
 		--define=DEBUG=true\
 		$(CLOSURE_FLAGS)\
@@ -183,7 +183,7 @@ build/libv86-debug.js: $(CLOSURE) src/*.js lib/*.js src/browser/*.js
 
 build/libv86-debug.mjs: $(CLOSURE) src/*.js lib/*.js src/browser/*.js
 	mkdir -p build
-	java -jar $(CLOSURE) \
+	npx google-closure-compiler \
 		--js_output_file build/libv86-debug.mjs\
 		--define=DEBUG=true\
 		$(CLOSURE_FLAGS)\
